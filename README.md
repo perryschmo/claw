@@ -21,7 +21,7 @@ Put the Web3Forms access key in `forms-config.js`:
 window.REV_CLAW_WEB3FORMS_KEY = "your-access-key";
 ```
 
-Create the key at [web3forms.com](https://web3forms.com/) with the inbox that should receive submissions, such as `contact@rev-claw.com`. If the key is blank, the form stays on the page and offers an email link.
+Create the key at [web3forms.com](https://web3forms.com/) with the inbox that should receive submissions, such as `contact@rev-claw.com`. If the key is blank, the form stays on the page and offers an email link. The form pages load `forms-config.js` with a version query so a browser does not keep an older blank copy.
 
 ## Local preview
 

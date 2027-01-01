@@ -116,6 +116,31 @@
     return "";
   }
 
+  function currentKey() {
+    return String(window.REV_CLAW_WEB3FORMS_KEY || "").trim();
+  }
+
+  function keyFromConfig(text) {
+    var match = String(text || "").match(/REV_CLAW_WEB3FORMS_KEY\s*=\s*"([^"]*)"/);
+    return match ? match[1].trim() : "";
+  }
+
+  function loadKey() {
+    var key = currentKey();
+    if (key) return Promise.resolve(key);
+    return fetch("forms-config.js?v=3", { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) return "";
+        return response.text();
+      })
+      .then(function (text) {
+        var loaded = keyFromConfig(text);
+        if (loaded) window.REV_CLAW_WEB3FORMS_KEY = loaded;
+        return loaded;
+      })
+      .catch(function () { return ""; });
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (value("botcheck")) {
@@ -181,52 +206,55 @@
 
     var subject = form.getAttribute("data-subject");
     var fallback = mailtoHref(fields, subject);
-    var key = String(window.REV_CLAW_WEB3FORMS_KEY || "").trim();
-    if (!key) {
-      setStatus("Email delivery is not connected yet. You can still send this request by email.", true, fallback);
-      return;
-    }
 
     submit.disabled = true;
     setStatus("Sending…", false);
 
-    var payload = new FormData();
-    payload.append("access_key", key);
-    payload.append("subject", subject);
-    payload.append("from_name", fields.Name || "Rev Claw visitor");
-    payload.append("email", fields.Email);
-    payload.append("replyto", fields.Email);
-    payload.append("name", fields.Name || fields.Email);
-    payload.append("message", summary(fields));
-    Object.keys(fields).forEach(function (label) {
-      if (fields[label]) payload.append(label, fields[label]);
-    });
-
-    fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: payload
-    })
-      .then(function (response) {
-        return response.json().catch(function () { return {}; }).then(function (result) {
-          var message = responseMessage(result);
-          if (!response.ok || result.success !== true) {
-            throw new Error(message || "not delivered");
-          }
-          if (/spam|not sent|not delivered|insert your actual/i.test(message)) {
-            throw new Error(message);
-          }
-          form.reset();
-          syncHelp();
-          setStatus(form.getAttribute("data-success"), false);
-        });
-      })
-      .catch(function (error) {
+    loadKey().then(function (key) {
+      if (!key) {
         submit.disabled = false;
-        var detail = error && error.message && error.message !== "not delivered" && error.message !== "Failed to fetch"
-          ? " " + error.message
-          : "";
-        setStatus("The form did not go through, so nothing was delivered yet." + detail + " You can email the request instead, or try again.", true, fallback);
+        setStatus("The form settings did not load, so nothing was delivered yet. Reload the page and try again, or email the request.", true, fallback);
+        return;
+      }
+
+      var payload = new FormData();
+      payload.append("access_key", key);
+      payload.append("subject", subject);
+      payload.append("from_name", fields.Name || "Rev Claw visitor");
+      payload.append("email", fields.Email);
+      payload.append("replyto", fields.Email);
+      payload.append("name", fields.Name || fields.Email);
+      payload.append("message", summary(fields));
+      Object.keys(fields).forEach(function (label) {
+        if (fields[label]) payload.append(label, fields[label]);
       });
+
+      return fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: payload
+      })
+        .then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (result) {
+            var message = responseMessage(result);
+            if (!response.ok || result.success !== true) {
+              throw new Error(message || "not delivered");
+            }
+            if (/spam|not sent|not delivered|insert your actual/i.test(message)) {
+              throw new Error(message);
+            }
+            form.reset();
+            syncHelp();
+            setStatus(form.getAttribute("data-success"), false);
+          });
+        })
+        .catch(function (error) {
+          submit.disabled = false;
+          var detail = error && error.message && error.message !== "not delivered" && error.message !== "Failed to fetch"
+            ? " " + error.message
+            : "";
+          setStatus("The form did not go through, so nothing was delivered yet." + detail + " You can email the request instead, or try again.", true, fallback);
+        });
+    });
   });
 })();
