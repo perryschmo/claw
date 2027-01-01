@@ -27,8 +27,8 @@
     <h1>Machine issue or refund request</h1>
     <p>Use this form to report a machine problem or ask for a refund. Refund requests need the purchase details so we can match them to the machine.</p>
     <div class="form-card">
-      <form data-form="help" data-title="Machine issue or refund request" data-subject="Rev Claw machine issue or refund" data-success="Thanks. Your request is on its way to Rev Claw." novalidate>
-        <input class="hidden" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form data-form="help" data-title="Machine issue or refund request" data-subject="Rev Claw machine help request" data-success="Thanks. Your request is on its way to Rev Claw." novalidate>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <label>Your name <input name="name" autocomplete="name" required></label>
         <label>Email <input name="email" type="email" autocomplete="email" required></label>
         <label>Phone <input name="phone" type="tel" autocomplete="tel"></label>
@@ -78,6 +78,6 @@
   </div>
 </footer>
 <script src="forms-config.js"></script>
-<script src="forms.js"></script>
+<script src="forms.js?v=2"></script>
 </body>
 </html>

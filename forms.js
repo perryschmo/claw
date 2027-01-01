@@ -39,9 +39,15 @@
   }
   syncHelp();
 
+  function field(name) {
+    return form.elements.namedItem(name);
+  }
+
   function value(name) {
-    var field = form.elements[name];
-    return field ? String(field.value || "").trim() : "";
+    var control = field(name);
+    if (!control) return "";
+    if (control.type === "checkbox") return control.checked ? "yes" : "";
+    return String(control.value || "").trim();
   }
 
   function setStatus(text, isError, mailto) {
@@ -63,10 +69,57 @@
     return "mailto:" + CONTACT + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
+  function summary(fields) {
+    if (kind === "newsletter") {
+      return [
+        "Please add this person to the Rev Claw revenue trend notes.",
+        "Name: " + (fields.Name || "Not given"),
+        "Email: " + fields.Email,
+        "Venue type: " + (fields["Venue type"] || "Not given")
+      ].join("\n");
+    }
+    if (kind === "help") {
+      var lines = [
+        "Machine help request from the Rev Claw site.",
+        "Name: " + fields.Name,
+        "Email: " + fields.Email,
+        "Phone: " + (fields.Phone || "Not given"),
+        "Machine or venue: " + fields["Machine or venue"],
+        "Request type: " + fields["Request type"]
+      ];
+      if (fields.Issue) lines.push("Issue: " + fields.Issue);
+      if (fields["Amount paid"]) lines.push("Amount paid: " + fields["Amount paid"]);
+      if (fields["Payment method"]) lines.push("Payment method: " + fields["Payment method"]);
+      if (fields["Last 4 of card"]) lines.push("Last 4 of card: " + fields["Last 4 of card"]);
+      if (fields["Date of play"]) lines.push("Date of play: " + fields["Date of play"]);
+      if (fields["Approximate time"]) lines.push("Approximate time: " + fields["Approximate time"]);
+      lines.push("Details: " + (fields.Message || "No extra details given."));
+      return lines.join("\n");
+    }
+    return [
+      "Host request from the Rev Claw site.",
+      "Name: " + fields.Name,
+      "Email: " + fields.Email,
+      "Business: " + fields["Business name"],
+      "Venue type: " + fields["Venue type"],
+      "City: " + fields.City,
+      "Weekday foot traffic: " + fields["Average weekday foot traffic"],
+      "Weekend foot traffic: " + fields["Average weekend foot traffic"],
+      "Details: " + (fields.Message || "No extra details given.")
+    ].join("\n");
+  }
+
+  function responseMessage(result) {
+    if (!result || typeof result !== "object") return "";
+    if (result.message) return String(result.message);
+    if (result.body && result.body.message) return String(result.body.message);
+    return "";
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (value("botcheck")) {
-      setStatus("Thanks. Your request is on its way to Rev Claw.", false);
+      setStatus("This request was not sent. Please try again.", true);
       return;
     }
 
@@ -137,35 +190,43 @@
     submit.disabled = true;
     setStatus("Sending…", false);
 
-    var payload = {
-      access_key: key,
-      subject: subject,
-      from_name: "Rev Claw website",
-      email: fields.Email,
-      botcheck: false
-    };
+    var payload = new FormData();
+    payload.append("access_key", key);
+    payload.append("subject", subject);
+    payload.append("from_name", fields.Name || "Rev Claw visitor");
+    payload.append("email", fields.Email);
+    payload.append("replyto", fields.Email);
+    payload.append("name", fields.Name || fields.Email);
+    payload.append("message", summary(fields));
     Object.keys(fields).forEach(function (label) {
-      if (fields[label]) payload[label] = fields[label];
+      if (fields[label]) payload.append(label, fields[label]);
     });
 
     fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload)
+      headers: { Accept: "application/json" },
+      body: payload
     })
       .then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (result) {
+          var message = responseMessage(result);
           if (!response.ok || result.success !== true) {
-            throw new Error(result.message || "not delivered");
+            throw new Error(message || "not delivered");
+          }
+          if (/spam|not sent|not delivered|insert your actual/i.test(message)) {
+            throw new Error(message);
           }
           form.reset();
           syncHelp();
           setStatus(form.getAttribute("data-success"), false);
         });
       })
-      .catch(function () {
+      .catch(function (error) {
         submit.disabled = false;
-        setStatus("The form did not go through, so nothing was delivered yet. You can email the request instead, or try again.", true, fallback);
+        var detail = error && error.message && error.message !== "not delivered" && error.message !== "Failed to fetch"
+          ? " " + error.message
+          : "";
+        setStatus("The form did not go through, so nothing was delivered yet." + detail + " You can email the request instead, or try again.", true, fallback);
       });
   });
 })();
