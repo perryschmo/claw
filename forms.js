@@ -121,7 +121,7 @@
   function loadKey() {
     var key = currentKey();
     if (key) return Promise.resolve(key);
-    return fetch("forms-config.js?v=6", { cache: "no-store" })
+    return fetch("forms-config.js?v=7", { cache: "no-store" })
       .then(function (response) {
         if (!response.ok) return "";
         return response.text();
@@ -139,7 +139,6 @@
   }
 
   form.addEventListener("submit", function (event) {
-    if (form.getAttribute("data-ready") === "1") return;
     event.preventDefault();
 
     var fields = {
@@ -219,8 +218,10 @@
       if (message && !String(message.value || "").trim()) message.value = summary(fields);
       form.action = "https://api.web3forms.com/submit";
       form.method = "POST";
-      form.setAttribute("data-ready", "1");
-      form.requestSubmit();
+      HTMLFormElement.prototype.submit.call(form);
+    }).catch(function () {
+      submit.disabled = false;
+      setStatus("The form did not go through, so nothing was delivered yet. You can email the request instead, or try again.", true, fallback);
     });
   });
 })();
