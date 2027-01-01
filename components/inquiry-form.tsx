@@ -79,6 +79,8 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
       "Business name": String(data.get("business") ?? "").trim(),
       "Venue type": venueType,
       City: String(data.get("city") ?? "").trim(),
+      "Average weekday foot traffic": String(data.get("weekdayTraffic") ?? "").trim(),
+      "Average weekend foot traffic": String(data.get("weekendTraffic") ?? "").trim(),
       "Machine or venue": String(data.get("location") ?? "").trim(),
       "Request type": requestType,
       Issue: issue,
@@ -98,6 +100,14 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
     if (kind === "host" && (!fields["Business name"] || !venueType || !fields.City)) {
       setStatus("error");
       setMessage("Business name, venue type, and city are required.");
+      return;
+    }
+    if (
+      kind === "host" &&
+      (!fields["Average weekday foot traffic"] || !fields["Average weekend foot traffic"])
+    ) {
+      setStatus("error");
+      setMessage("Average weekday and weekend foot traffic are required.");
       return;
     }
     if (kind === "help" && (!fields["Machine or venue"] || !requestType)) {
@@ -248,6 +258,24 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
           </Field>
           <Field label="City" htmlFor="city">
             <Input id="city" name="city" required autoComplete="address-level2" className="h-11 bg-cream" />
+          </Field>
+          <Field label="Average weekday foot traffic" htmlFor="weekday-traffic">
+            <Input
+              id="weekday-traffic"
+              name="weekdayTraffic"
+              required
+              placeholder="People on a typical weekday"
+              className="h-11 bg-cream"
+            />
+          </Field>
+          <Field label="Average weekend foot traffic" htmlFor="weekend-traffic">
+            <Input
+              id="weekend-traffic"
+              name="weekendTraffic"
+              required
+              placeholder="People on a typical weekend day"
+              className="h-11 bg-cream"
+            />
           </Field>
         </>
       ) : null}

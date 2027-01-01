@@ -5,7 +5,7 @@ Marketing site for Rev Claw, with working forms for hosting a machine, reporting
 ## What it does
 
 - Home page buttons open real forms instead of a mail client.
-- `/host` collects a request to place a machine at a business.
+- `/host` collects a request to place a machine at a business, including average weekday and weekend foot traffic.
 - `/help` collects a machine issue or refund request.
 - `/newsletter` signs someone up for revenue-trend notes. This version only collects the signup.
 - `/scan` is the page a machine QR code opens. It offers both help and hosting.

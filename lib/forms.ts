@@ -9,7 +9,7 @@ export const FORM_COPY: Record<
   host: {
     title: "Want a machine in your space?",
     intro:
-      "Tell us about the business and the floor space. We follow up by email to see if a Rev Claw machine is a fit.",
+      "Tell us about the business, the floor space, and typical foot traffic. We follow up by email to see if a Rev Claw machine is a fit.",
     subject: "Rev Claw host request",
     submit: "Send host request",
     success: "Thanks. Your host request is on its way to Rev Claw.",
