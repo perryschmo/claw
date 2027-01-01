@@ -11,7 +11,7 @@ export default function HomePage() {
               Add to your top line by hosting a claw machine.
             </h1>
             <p className="mb-7 max-w-[30em] text-xl">
-              Host our trend driven claw machine at your business and earn a monthly payment. We handle the rest.
+              Host our trend driven claw machine at your business and earn a fixed or revenue-share payment. We handle the rest.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -40,7 +40,7 @@ export default function HomePage() {
           </p>
           <div className="grid gap-5 md:grid-cols-2">
             <Benefit title="Revenue driving traffic" body="Our machine attracts young customers and parents, with social momentum driving retention." />
-            <Benefit title="Risk-free revenue" body="A fixed monthly payment for hosting our machine. Details available upon request." />
+            <Benefit title="Risk-free revenue" body="A fixed or revenue-share payment for hosting our machine. Details available upon request." />
             <Benefit title="Full operational support" body="Fully managed. We handle installation, inventory and maintenance." />
             <Benefit title="Local search boost" body="Complimentary consultation and profile update to improve your local search visibility." />
           </div>
@@ -53,7 +53,7 @@ export default function HomePage() {
           <ol className="grid gap-7 md:grid-cols-3">
             <Step n="1" title="Say hello" body="Send the host form and tell us about your space." />
             <Step n="2" title="We install" body="We set up the machine, stock it and get it running." />
-            <Step n="3" title="You get paid" body="Receive your fixed monthly payment while we keep it stocked and maintained." />
+            <Step n="3" title="You get paid" body="Receive your fixed or revenue-share payment while we keep it stocked and maintained." />
           </ol>
         </div>
       </section>

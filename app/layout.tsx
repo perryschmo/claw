@@ -16,7 +16,7 @@ const dancing = Dancing_Script({
 export const metadata: Metadata = {
   title: "Rev Claw | Host a claw machine, add to your revenue",
   description:
-    "Rev Claw places trend driven claw machines in local businesses. Fixed monthly payment, full installation and upkeep, and a free local search consultation.",
+    "Rev Claw places trend driven claw machines in local businesses. Fixed or revenue-share payment, full installation and upkeep, and a free local search consultation.",
   icons: {
     icon: "/favicon.svg",
   },
