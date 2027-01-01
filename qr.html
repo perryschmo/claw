@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <header>
@@ -24,11 +24,17 @@
 </header>
 <main class="qr-page">
   <div class="wrap center">
-    <h1>Machine QR code</h1>
-    <p>Print this code and place it on the machine. A scan opens the page with both choices: need help, or want a machine in your space.</p>
+    <div class="qr-intro">
+      <h1>Machine QR code</h1>
+      <p>Print this code and place it on the machine. A scan opens the page with both choices: need help, or want a machine in your space.</p>
+    </div>
     <div class="qr-card">
+      <div class="logo qr-logo" aria-label="Rev Claw">
+        <span class="rev">Rev</span><span class="claw">CLAW</span>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#2f4f91" d="M20 0l4 12 11-6-6 11 12 3-12 4 6 11-11-6-4 12-4-12-11 6 6-11L1 20l12-3-6-11 11 6z"/></svg>
+      </div>
       <div id="qr"></div>
-      <p><strong>Need help? Want a machine in your space?</strong></p>
+      <p class="qr-prompt"><strong>Need help? Want a machine in your space?</strong></p>
       <p id="scan-url"></p>
     </div>
   </div>
