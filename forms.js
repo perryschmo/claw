@@ -128,7 +128,7 @@
   function loadKey() {
     var key = currentKey();
     if (key) return Promise.resolve(key);
-    return fetch("forms-config.js?v=3", { cache: "no-store" })
+    return fetch("forms-config.js?v=4", { cache: "no-store" })
       .then(function (response) {
         if (!response.ok) return "";
         return response.text();
@@ -217,22 +217,23 @@
         return;
       }
 
-      var payload = new FormData();
-      payload.append("access_key", key);
-      payload.append("subject", subject);
-      payload.append("from_name", fields.Name || "Rev Claw visitor");
-      payload.append("email", fields.Email);
-      payload.append("replyto", fields.Email);
-      payload.append("name", fields.Name || fields.Email);
-      payload.append("message", summary(fields));
+      var payload = {
+        access_key: key,
+        subject: subject,
+        from_name: fields.Name || "Rev Claw visitor",
+        email: fields.Email,
+        replyto: fields.Email,
+        name: fields.Name || fields.Email,
+        message: summary(fields)
+      };
       Object.keys(fields).forEach(function (label) {
-        if (fields[label]) payload.append(label, fields[label]);
+        if (fields[label]) payload[label] = fields[label];
       });
 
       return fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: payload
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
       })
         .then(function (response) {
           return response.json().catch(function () { return {}; }).then(function (result) {
