@@ -24,6 +24,8 @@ const VENUE_TYPES = [
 
 const HELP_REQUESTS = ["Machine issue", "Refund request"];
 
+const PAYMENT_METHODS = ["Card", "Cash or coin"];
+
 const HELP_ISSUES = [
   "Machine is stuck or jammed",
   "Machine is empty or needs prizes",
@@ -50,6 +52,7 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
   const [venueType, setVenueType] = useState("");
   const [requestType, setRequestType] = useState("");
   const [issue, setIssue] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("");
   const [fallback, setFallback] = useState("");
 
   const requiredHint = useMemo(() => {
@@ -80,6 +83,10 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
       "Request type": requestType,
       Issue: issue,
       "Amount paid": String(data.get("amount") ?? "").trim(),
+      "Payment method": paymentMethod,
+      "Last 4 of card": paymentMethod === "Card" ? String(data.get("cardLast4") ?? "").trim() : "",
+      "Date of play": String(data.get("playDate") ?? "").trim(),
+      "Approximate time": String(data.get("playTime") ?? "").trim(),
       Message: String(data.get("message") ?? "").trim(),
     };
 
@@ -103,10 +110,22 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
       setMessage("Choose what is wrong with the machine.");
       return;
     }
-    if (kind === "help" && requestType === "Refund request" && !fields.Message) {
-      setStatus("error");
-      setMessage("Tell us what happened and why you are asking for a refund.");
-      return;
+    if (kind === "help" && requestType === "Refund request") {
+      if (!fields["Amount paid"] || !paymentMethod || !fields["Date of play"] || !fields["Approximate time"]) {
+        setStatus("error");
+        setMessage("Refund requests need the amount, payment method, date, and approximate time.");
+        return;
+      }
+      if (paymentMethod === "Card" && !/^\d{4}$/.test(fields["Last 4 of card"])) {
+        setStatus("error");
+        setMessage("Enter the last 4 digits of the card used for this play.");
+        return;
+      }
+      if (!fields.Message) {
+        setStatus("error");
+        setMessage("Tell us what happened and why you are asking for a refund.");
+        return;
+      }
     }
 
     setFallback(mailtoHref(kind, fields));
@@ -157,6 +176,7 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
       setVenueType("");
       setRequestType("");
       setIssue("");
+      setPaymentMethod("");
       setStatus("sent");
       setMessage(copy.success);
     } catch (error) {
@@ -249,6 +269,7 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
               onValueChange={(value) => {
                 setRequestType(value ?? "");
                 setIssue("");
+                setPaymentMethod("");
               }}
             >
               <SelectTrigger id="request-type" className="h-11 w-full bg-cream data-[size=default]:h-11">
@@ -280,9 +301,51 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
             </Field>
           ) : null}
           {requestType === "Refund request" ? (
-            <Field label="Amount paid" htmlFor="amount">
-              <Input id="amount" name="amount" inputMode="decimal" placeholder="For example, 2.00" className="h-11 bg-cream" />
-            </Field>
+            <>
+              <p className="text-sm">
+                We match refund requests to the play. Card purchases can be checked with the last 4 digits. Cash or coin plays cannot, so include the date and time.
+              </p>
+              <Field label="Amount paid" htmlFor="amount">
+                <Input id="amount" name="amount" inputMode="decimal" required placeholder="For example, 2.00" className="h-11 bg-cream" />
+              </Field>
+              <Field label="How did you pay?" htmlFor="payment-method">
+                <Select value={paymentMethod} onValueChange={(value) => setPaymentMethod(value ?? "")}>
+                  <SelectTrigger id="payment-method" className="h-11 w-full bg-cream data-[size=default]:h-11">
+                    <SelectValue placeholder="Choose card, or cash or coin" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {PAYMENT_METHODS.map((method) => (
+                      <SelectItem key={method} value={method}>
+                        {method}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              {paymentMethod === "Card" ? (
+                <Field label="Last 4 digits of the card" htmlFor="card-last4">
+                  <Input
+                    id="card-last4"
+                    name="cardLast4"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    maxLength={4}
+                    required
+                    placeholder="1234"
+                    className="h-11 bg-cream"
+                    onChange={(event) => {
+                      event.currentTarget.value = event.currentTarget.value.replace(/\D/g, "").slice(0, 4);
+                    }}
+                  />
+                </Field>
+              ) : null}
+              <Field label="Date of play" htmlFor="play-date">
+                <Input id="play-date" name="playDate" type="date" required className="h-11 bg-cream" />
+              </Field>
+              <Field label="Approximate time" htmlFor="play-time">
+                <Input id="play-time" name="playTime" type="time" required className="h-11 bg-cream" />
+              </Field>
+            </>
           ) : null}
         </>
       ) : null}

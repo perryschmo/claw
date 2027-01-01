@@ -17,7 +17,7 @@ export const FORM_COPY: Record<
   help: {
     title: "Machine issue or refund request",
     intro:
-      "Use this form to report a machine problem or ask for a refund. Include the venue so we can find the machine.",
+      "Use this form to report a machine problem or ask for a refund. Refund requests need the purchase details so we can match them to the machine.",
     subject: "Rev Claw machine issue or refund",
     submit: "Send request",
     success: "Thanks. Your request is on its way to Rev Claw.",
