@@ -18,7 +18,7 @@ export default function ScanPage() {
             className="rounded-[18px] border-2 border-blue bg-cream p-7 no-underline hover:bg-cream-2"
           >
             <h2 className="text-2xl font-bold">Need help?</h2>
-            <p className="mt-2">Report a stuck, empty, or offline machine at this venue.</p>
+            <p className="mt-2">Report a machine issue or ask for a refund.</p>
           </Link>
           <Link
             href="/host"

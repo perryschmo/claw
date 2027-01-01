@@ -15,12 +15,12 @@ export const FORM_COPY: Record<
     success: "Thanks. Your host request is on its way to Rev Claw.",
   },
   help: {
-    title: "Need help with a machine?",
+    title: "Machine issue or refund request",
     intro:
-      "Use this form if a claw machine is stuck, empty, offline, or needs a prize restock. Include the venue so we can find the machine.",
-    subject: "Rev Claw machine help",
-    submit: "Send help request",
-    success: "Thanks. Your help request is on its way to Rev Claw.",
+      "Use this form to report a machine problem or ask for a refund. Include the venue so we can find the machine.",
+    subject: "Rev Claw machine issue or refund",
+    submit: "Send request",
+    success: "Thanks. Your request is on its way to Rev Claw.",
   },
   newsletter: {
     title: "Subscribe to the Rev Claw newsletter",

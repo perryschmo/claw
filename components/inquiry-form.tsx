@@ -22,11 +22,13 @@ const VENUE_TYPES = [
   "Other",
 ];
 
+const HELP_REQUESTS = ["Machine issue", "Refund request"];
+
 const HELP_ISSUES = [
   "Machine is stuck or jammed",
   "Machine is empty or needs prizes",
   "Machine is offline or has no power",
-  "Payment or play issue",
+  "Payment taken but no play",
   "Something else",
 ];
 
@@ -46,6 +48,7 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [venueType, setVenueType] = useState("");
+  const [requestType, setRequestType] = useState("");
   const [issue, setIssue] = useState("");
   const [fallback, setFallback] = useState("");
 
@@ -74,7 +77,9 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
       "Venue type": venueType,
       City: String(data.get("city") ?? "").trim(),
       "Machine or venue": String(data.get("location") ?? "").trim(),
+      "Request type": requestType,
       Issue: issue,
+      "Amount paid": String(data.get("amount") ?? "").trim(),
       Message: String(data.get("message") ?? "").trim(),
     };
 
@@ -88,9 +93,19 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
       setMessage("Business name, venue type, and city are required.");
       return;
     }
-    if (kind === "help" && (!fields["Machine or venue"] || !issue)) {
+    if (kind === "help" && (!fields["Machine or venue"] || !requestType)) {
       setStatus("error");
-      setMessage("Tell us where the machine is and what is wrong.");
+      setMessage("Tell us where the machine is and whether this is a machine issue or a refund request.");
+      return;
+    }
+    if (kind === "help" && requestType === "Machine issue" && !issue) {
+      setStatus("error");
+      setMessage("Choose what is wrong with the machine.");
+      return;
+    }
+    if (kind === "help" && requestType === "Refund request" && !fields.Message) {
+      setStatus("error");
+      setMessage("Tell us what happened and why you are asking for a refund.");
       return;
     }
 
@@ -140,6 +155,7 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
 
       form.reset();
       setVenueType("");
+      setRequestType("");
       setIssue("");
       setStatus("sent");
       setMessage(copy.success);
@@ -227,13 +243,19 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
               className="h-11 bg-cream"
             />
           </Field>
-          <Field label="What do you need help with?" htmlFor="issue">
-            <Select value={issue} onValueChange={(value) => setIssue(value ?? "")}>
-              <SelectTrigger id="issue" className="h-11 w-full bg-cream data-[size=default]:h-11">
-                <SelectValue placeholder="Choose an issue" />
+          <Field label="What do you need help with?" htmlFor="request-type">
+            <Select
+              value={requestType}
+              onValueChange={(value) => {
+                setRequestType(value ?? "");
+                setIssue("");
+              }}
+            >
+              <SelectTrigger id="request-type" className="h-11 w-full bg-cream data-[size=default]:h-11">
+                <SelectValue placeholder="Choose a machine issue or a refund" />
               </SelectTrigger>
               <SelectContent>
-                {HELP_ISSUES.map((item) => (
+                {HELP_REQUESTS.map((item) => (
                   <SelectItem key={item} value={item}>
                     {item}
                   </SelectItem>
@@ -241,11 +263,41 @@ export function InquiryForm({ kind }: { kind: FormKind }) {
               </SelectContent>
             </Select>
           </Field>
+          {requestType === "Machine issue" ? (
+            <Field label="What is wrong with the machine?" htmlFor="issue">
+              <Select value={issue} onValueChange={(value) => setIssue(value ?? "")}>
+                <SelectTrigger id="issue" className="h-11 w-full bg-cream data-[size=default]:h-11">
+                  <SelectValue placeholder="Choose an issue" />
+                </SelectTrigger>
+                <SelectContent>
+                  {HELP_ISSUES.map((item) => (
+                    <SelectItem key={item} value={item}>
+                      {item}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+          ) : null}
+          {requestType === "Refund request" ? (
+            <Field label="Amount paid" htmlFor="amount">
+              <Input id="amount" name="amount" inputMode="decimal" placeholder="For example, 2.00" className="h-11 bg-cream" />
+            </Field>
+          ) : null}
         </>
       ) : null}
 
       {kind !== "newsletter" ? (
-        <Field label={kind === "help" ? "What happened?" : "Anything else we should know?"} htmlFor="message">
+        <Field
+          label={
+            kind === "help"
+              ? requestType === "Refund request"
+                ? "What happened, and why are you asking for a refund?"
+                : "What happened?"
+              : "Anything else we should know?"
+          }
+          htmlFor="message"
+        >
           <Textarea id="message" name="message" rows={5} className="bg-cream" />
         </Field>
       ) : null}
