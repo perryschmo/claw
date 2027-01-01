@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Want a machine in your space? | Rev Claw</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Rev Claw home">
+      <span class="rev">Rev</span><span class="claw">CLAW</span>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#2f4f91" d="M20 0l4 12 11-6-6 11 12 3-12 4 6 11-11-6-4 12-4-12-11 6 6-11L1 20l12-3-6-11 11 6z"/></svg>
+    </a>
+    <a class="btn" href="host.html">Become a host</a>
+  </div>
+</header>
+<main class="form-page">
+  <div class="wrap">
+    <h1>Want a machine in your space?</h1>
+    <p>Tell us about the business, the floor space, and typical foot traffic. We follow up by email to see if a Rev Claw machine is a fit.</p>
+    <div class="form-card">
+      <form data-form="host" data-title="Want a machine in your space?" data-subject="Rev Claw host request" data-success="Thanks. Your host request is on its way to Rev Claw." novalidate>
+        <input class="hidden" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Your name <input name="name" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel"></label>
+        <label>Venue type
+          <select name="venue" required>
+            <option value="">Choose a venue type</option>
+            <option>Pizza parlor</option>
+            <option>Bowling alley</option>
+            <option>Bar or restaurant</option>
+            <option>Arcade or family entertainment</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Business name <input name="business" required></label>
+        <label>City <input name="city" autocomplete="address-level2" required></label>
+        <label>Average weekday foot traffic <input name="weekdayTraffic" placeholder="People on a typical weekday" required></label>
+        <label>Average weekend foot traffic <input name="weekendTraffic" placeholder="People on a typical weekend day" required></label>
+        <label>Anything else we should know? <textarea name="message" rows="5"></textarea></label>
+        <button class="btn" type="submit">Send host request</button>
+        <p class="status" data-status role="status"></p>
+      </form>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>&copy; Rev Claw. Partnership series.</p>
+    <p><a href="scan.html">Machine QR page</a> · <a href="qr.html">Print the QR code</a> · <a href="mailto:contact@rev-claw.com">contact@rev-claw.com</a></p>
+  </div>
+</footer>
+<script src="forms-config.js"></script>
+<script src="forms.js"></script>
+</body>
+</html>

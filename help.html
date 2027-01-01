@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine issue or refund request | Rev Claw</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Rev Claw home">
+      <span class="rev">Rev</span><span class="claw">CLAW</span>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#2f4f91" d="M20 0l4 12 11-6-6 11 12 3-12 4 6 11-11-6-4 12-4-12-11 6 6-11L1 20l12-3-6-11 11 6z"/></svg>
+    </a>
+    <a class="btn" href="host.html">Become a host</a>
+  </div>
+</header>
+<main class="form-page">
+  <div class="wrap">
+    <h1>Machine issue or refund request</h1>
+    <p>Use this form to report a machine problem or ask for a refund. Refund requests need the purchase details so we can match them to the machine.</p>
+    <div class="form-card">
+      <form data-form="help" data-title="Machine issue or refund request" data-subject="Rev Claw machine issue or refund" data-success="Thanks. Your request is on its way to Rev Claw." novalidate>
+        <input class="hidden" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Your name <input name="name" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel"></label>
+        <label>Venue or machine location <input name="location" placeholder="Business name and city" required></label>
+        <label>What do you need help with?
+          <select id="request-type" name="requestType" required>
+            <option value="">Choose a machine issue or a refund</option>
+            <option>Machine issue</option>
+            <option>Refund request</option>
+          </select>
+        </label>
+        <label data-issue class="hidden">What is wrong with the machine?
+          <select name="issue">
+            <option value="">Choose an issue</option>
+            <option>Machine is stuck or jammed</option>
+            <option>Machine is empty or needs prizes</option>
+            <option>Machine is offline or has no power</option>
+            <option>Payment taken but no play</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <div data-refund class="hidden">
+          <p class="hint">We match refund requests to the play. Card purchases can be checked with the last 4 digits. Cash or coin plays cannot, so include the date and time.</p>
+          <label>Amount paid <input name="amount" inputmode="decimal" placeholder="For example, 2.00"></label>
+          <label>How did you pay?
+            <select id="payment-method" name="paymentMethod">
+              <option value="">Choose card, or cash or coin</option>
+              <option>Card</option>
+              <option>Cash or coin</option>
+            </select>
+          </label>
+          <label data-card class="hidden">Last 4 digits of the card <input id="card-last4" name="cardLast4" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234"></label>
+          <label>Date of play <input name="playDate" type="date"></label>
+          <label>Approximate time <input name="playTime" type="time"></label>
+        </div>
+        <label><span data-message-label>What happened?</span> <textarea name="message" rows="5"></textarea></label>
+        <button class="btn" type="submit">Send request</button>
+        <p class="status" data-status role="status"></p>
+      </form>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>&copy; Rev Claw. Partnership series.</p>
+    <p><a href="scan.html">Machine QR page</a> · <a href="qr.html">Print the QR code</a> · <a href="mailto:contact@rev-claw.com">contact@rev-claw.com</a></p>
+  </div>
+</footer>
+<script src="forms-config.js"></script>
+<script src="forms.js"></script>
+</body>
+</html>

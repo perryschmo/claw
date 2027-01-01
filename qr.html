@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine QR code | Rev Claw</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Rev Claw home">
+      <span class="rev">Rev</span><span class="claw">CLAW</span>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#2f4f91" d="M20 0l4 12 11-6-6 11 12 3-12 4 6 11-11-6-4 12-4-12-11 6 6-11L1 20l12-3-6-11 11 6z"/></svg>
+    </a>
+    <a class="btn" href="host.html">Become a host</a>
+  </div>
+</header>
+<main class="qr-page">
+  <div class="wrap center">
+    <h1>Machine QR code</h1>
+    <p>Print this code and place it on the machine. A scan opens the page with both choices: need help, or want a machine in your space.</p>
+    <div class="qr-card">
+      <div id="qr"></div>
+      <p><strong>Need help? Want a machine in your space?</strong></p>
+      <p id="scan-url"></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>&copy; Rev Claw. Partnership series.</p>
+    <p><a href="scan.html">Machine QR page</a> · <a href="qr.html">Print the QR code</a> · <a href="mailto:contact@rev-claw.com">contact@rev-claw.com</a></p>
+  </div>
+</footer>
+<script src="qrcode.js"></script>
+<script>
+  var scanUrl = new URL("scan.html", window.location.href).href;
+  document.getElementById("scan-url").textContent = scanUrl;
+  var qr = qrcode(0, "M");
+  qr.addData(scanUrl);
+  qr.make();
+  document.getElementById("qr").innerHTML = qr.createSvgTag(6, 8);
+</script>
+</body>
+</html>
