@@ -109,13 +109,6 @@
     ].join("\n");
   }
 
-  function responseMessage(result) {
-    if (!result || typeof result !== "object") return "";
-    if (result.message) return String(result.message);
-    if (result.body && result.body.message) return String(result.body.message);
-    return "";
-  }
-
   function currentKey() {
     return String(window.REV_CLAW_WEB3FORMS_KEY || "").trim();
   }
@@ -128,7 +121,7 @@
   function loadKey() {
     var key = currentKey();
     if (key) return Promise.resolve(key);
-    return fetch("forms-config.js?v=4", { cache: "no-store" })
+    return fetch("forms-config.js?v=5", { cache: "no-store" })
       .then(function (response) {
         if (!response.ok) return "";
         return response.text();
@@ -139,6 +132,10 @@
         return loaded;
       })
       .catch(function () { return ""; });
+  }
+
+  if (new URLSearchParams(window.location.search).get("sent") === "1") {
+    setStatus(form.getAttribute("data-success"), false);
   }
 
   form.addEventListener("submit", function (event) {
@@ -217,45 +214,15 @@
         return;
       }
 
-      var payload = {
-        access_key: key,
-        subject: subject,
-        from_name: fields.Name || "Rev Claw visitor",
-        email: fields.Email,
-        replyto: fields.Email,
-        name: fields.Name || fields.Email,
-        message: summary(fields)
-      };
-      Object.keys(fields).forEach(function (label) {
-        if (fields[label]) payload[label] = fields[label];
-      });
-
-      return fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload)
-      })
-        .then(function (response) {
-          return response.json().catch(function () { return {}; }).then(function (result) {
-            var message = responseMessage(result);
-            if (!response.ok || result.success !== true) {
-              throw new Error(message || "not delivered");
-            }
-            if (/spam|not sent|not delivered|insert your actual/i.test(message)) {
-              throw new Error(message);
-            }
-            form.reset();
-            syncHelp();
-            setStatus(form.getAttribute("data-success"), false);
-          });
-        })
-        .catch(function (error) {
-          submit.disabled = false;
-          var detail = error && error.message && error.message !== "not delivered" && error.message !== "Failed to fetch"
-            ? " " + error.message
-            : "";
-          setStatus("The form did not go through, so nothing was delivered yet." + detail + " You can email the request instead, or try again.", true, fallback);
-        });
+      var access = form.elements.namedItem("access_key");
+      var redirect = form.elements.namedItem("redirect");
+      var message = form.elements.namedItem("message");
+      if (access) access.value = key;
+      if (redirect) redirect.value = window.location.origin + window.location.pathname + "?sent=1";
+      if (message && !String(message.value || "").trim()) message.value = summary(fields);
+      form.action = "https://api.web3forms.com/submit";
+      form.method = "POST";
+      HTMLFormElement.prototype.submit.call(form);
     });
   });
 })();

@@ -27,7 +27,11 @@
     <h1>Want a machine in your space?</h1>
     <p>Tell us about the business, the floor space, and typical foot traffic. We follow up by email to see if a Rev Claw machine is a fit.</p>
     <div class="form-card">
-      <form data-form="host" data-title="Want a machine in your space?" data-subject="Rev Claw host request" data-success="Thanks. Your host request is on its way to Rev Claw." novalidate>
+      <form data-form="host" data-title="Want a machine in your space?" data-subject="Rev Claw host request" data-success="Thanks. Your host request is on its way to Rev Claw." action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="subject" value="Rev Claw host request">
+        <input type="hidden" name="from_name" value="Rev Claw website">
+        <input type="hidden" name="redirect" value="">
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <label>Your name <input name="name" autocomplete="name" required></label>
         <label>Email <input name="email" type="email" autocomplete="email" required></label>
@@ -59,7 +63,7 @@
     <p><a href="scan.html">Machine QR page</a> · <a href="qr.html">Print the QR code</a> · <a href="mailto:contact@rev-claw.com">contact@rev-claw.com</a></p>
   </div>
 </footer>
-<script src="forms-config.js?v=4"></script>
-<script src="forms.js?v=4"></script>
+<script src="forms-config.js?v=5"></script>
+<script src="forms.js?v=5"></script>
 </body>
 </html>

@@ -27,7 +27,11 @@
     <h1>Machine issue or refund request</h1>
     <p>Use this form to report a machine problem or ask for a refund. Refund requests need the purchase details so we can match them to the machine.</p>
     <div class="form-card">
-      <form data-form="help" data-title="Machine issue or refund request" data-subject="Rev Claw machine help request" data-success="Thanks. Your request is on its way to Rev Claw." novalidate>
+      <form data-form="help" data-title="Machine issue or refund request" data-subject="Rev Claw machine help request" data-success="Thanks. Your request is on its way to Rev Claw." action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="subject" value="Rev Claw machine help request">
+        <input type="hidden" name="from_name" value="Rev Claw website">
+        <input type="hidden" name="redirect" value="">
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <label>Your name <input name="name" autocomplete="name" required></label>
         <label>Email <input name="email" type="email" autocomplete="email" required></label>
@@ -77,7 +81,7 @@
     <p><a href="scan.html">Machine QR page</a> · <a href="qr.html">Print the QR code</a> · <a href="mailto:contact@rev-claw.com">contact@rev-claw.com</a></p>
   </div>
 </footer>
-<script src="forms-config.js?v=4"></script>
-<script src="forms.js?v=4"></script>
+<script src="forms-config.js?v=5"></script>
+<script src="forms.js?v=5"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ Static GitHub Pages site for Rev Claw. The live site is served from `main` at re
 
 ## Forms
 
-Submissions go to Web3Forms from the visitor's browser and are emailed to the inbox verified on that Web3Forms account. Each submit includes a plain `name`, `email`, and `message`, which is the shape Web3Forms expects.
+Submissions post to Web3Forms from the visitor's browser and are emailed to the inbox verified on that Web3Forms account. After a successful send, Web3Forms returns the visitor to the same form page.
 
 Put the Web3Forms access key in `forms-config.js`:
 

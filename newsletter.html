@@ -27,7 +27,12 @@
     <h1>Subscribe to the Rev Claw newsletter</h1>
     <p>Get notes on revenue trends across pizza parlors, bowling alleys, and other host venues.</p>
     <div class="form-card">
-      <form data-form="newsletter" data-title="Subscribe to the Rev Claw newsletter" data-subject="Rev Claw revenue trend notes" data-success="Thanks. You are on the newsletter list." novalidate>
+      <form data-form="newsletter" data-title="Subscribe to the Rev Claw newsletter" data-subject="Rev Claw revenue trend notes" data-success="Thanks. You are on the newsletter list." action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="subject" value="Rev Claw revenue trend notes">
+        <input type="hidden" name="from_name" value="Rev Claw website">
+        <input type="hidden" name="redirect" value="">
+        <input type="hidden" name="message" value="">
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <label>Your name <input name="name" autocomplete="name"></label>
         <label>Email <input name="email" type="email" autocomplete="email" required></label>
@@ -53,7 +58,7 @@
     <p><a href="scan.html">Machine QR page</a> · <a href="qr.html">Print the QR code</a> · <a href="mailto:contact@rev-claw.com">contact@rev-claw.com</a></p>
   </div>
 </footer>
-<script src="forms-config.js?v=4"></script>
-<script src="forms.js?v=4"></script>
+<script src="forms-config.js?v=5"></script>
+<script src="forms.js?v=5"></script>
 </body>
 </html>
